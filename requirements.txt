@@ -1,0 +1,38 @@
+# DVDcoin Bank — Dependencias Python
+# Instalar con: pip install -r requirements.txt
+
+# ── Core web framework ─────────────────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0          # servidor ASGI con WebSocket
+
+# ── Seguridad y autenticación ──────────────────────────────────────────────────
+python-jose[cryptography]>=3.3.0   # JWT tokens
+bcrypt>=4.1.3                      # hash de contraseñas
+python-multipart>=0.0.9            # subida de archivos (form data)
+cryptography>=42.0.0               # dependencia de jose
+
+# ── Rate limiting ──────────────────────────────────────────────────────────────
+slowapi>=0.1.9                     # protección contra abuso de la API
+
+# ── Validación ────────────────────────────────────────────────────────────────
+pydantic>=2.7.0                    # modelos de datos FastAPI
+
+# ── Base de datos (futuro PostgreSQL) ─────────────────────────────────────────
+# sqlite3 viene incluido en Python estándar
+# Para migrar a PostgreSQL en el futuro:
+# asyncpg>=0.29.0
+# alembic>=1.13.0
+
+# ── Procesamiento de documentos ───────────────────────────────────────────────
+python-docx>=1.1.0                 # lectura/escritura de .docx
+
+# ── Vídeo y audio (preparado para futuro) ─────────────────────────────────────
+# Descomenta cuando implementes streaming de vídeo:
+# aiohttp>=3.9.0                   # cliente HTTP async
+# aiortc>=1.8.0                    # WebRTC en Python (vídeo/audio p2p)
+# av>=12.0.0                       # PyAV: codecs FFmpeg en Python
+# websockets>=12.0                 # WebSocket server adicional
+
+# ── Herramientas de desarrollo ─────────────────────────────────────────────────
+python-dotenv>=1.0.1               # carga de .env files
+httpx>=0.27.0                      # cliente HTTP para tests

@@ -1,0 +1,51 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "▶ DVDcoin — Desarrollo local",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "console": "integratedTerminal",
+      "env": {
+        "HOST": "127.0.0.1",
+        "PORT": "8000",
+        "WEB_CONCURRENCY": "1",
+        "JWT_EXPIRE_HOURS": "168",
+        "ALLOWED_ORIGINS": "http://localhost:8000,http://127.0.0.1:8000"
+      },
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false
+    },
+    {
+      "name": "🧙 Setup Wizard",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/setup_wizard.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "🌐 DVDcoin — Producción (0.0.0.0)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/conf/deploy.env",
+      "env": {
+        "HOST": "0.0.0.0",
+        "PORT": "8000",
+        "WEB_CONCURRENCY": "2"
+      },
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "🔬 Inspeccionar base de datos",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/inspect_db.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🧙 Setup Wizard (Primera configuración)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": ["setup_wizard.py"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true
+      },
+      "group": "build",
+      "detail": "Configura todos los parámetros de despliegue (primera vez o cambiar config)"
+    },
+    {
+      "label": "▶ Arrancar servidor (desarrollo)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": ["main.py"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HOST": "127.0.0.1",
+          "PORT": "8000",
+          "WEB_CONCURRENCY": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": false
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "detail": "Inicia la app en http://localhost:8000"
+    },
+    {
+      "label": "📦 Instalar dependencias",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "pip", "install", "-r", "requirements.txt"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "group": "build",
+      "detail": "pip install -r requirements.txt"
+    },
+    {
+      "label": "🚀 Desplegar en DigitalOcean",
+      "type": "shell",
+      "command": "bash",
+      "args": ["scripts/deploy_digitalocean.sh"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true
+      },
+      "group": "build",
+      "detail": "Sube y reinicia la app en tu Droplet"
+    },
+    {
+      "label": "🔄 Reiniciar app en servidor",
+      "type": "shell",
+      "command": "bash",
+      "args": ["scripts/remote_restart.sh"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "group": "build",
+      "detail": "Solo reinicia el proceso en el servidor remoto"
+    },
+    {
+      "label": "📊 Ver logs del servidor",
+      "type": "shell",
+      "command": "bash",
+      "args": ["scripts/view_logs.sh"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true
+      },
+      "group": "test",
+      "detail": "Muestra los últimos logs del servidor remoto"
+    },
+    {
+      "label": "💾 Hacer backup de las DBs",
+      "type": "shell",
+      "command": "bash",
+      "args": ["scripts/backup_dbs.sh"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "group": "test",
+      "detail": "Descarga las bases de datos del servidor"
+    },
+    {
+      "label": "🌐 Abrir app en navegador",
+      "type": "shell",
+      "command": "python3",
+      "args": ["-c", "import webbrowser; webbrowser.open('http://localhost:8000')"],
+      "presentation": {
+        "reveal": "silent"
+      },
+      "group": "test",
+      "detail": "Abre http://localhost:8000 en el navegador"
+    },
+    {
+      "label": "🔧 Crear entorno virtual Python",
+      "type": "shell",
+      "command": "python3",
+      "args": ["-m", "venv", "venv"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "group": "build",
+      "detail": "Crea ./venv/ con Python virtual"
+    }
+  ]
+}

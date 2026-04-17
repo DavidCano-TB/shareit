@@ -1,0 +1,184 @@
+{
+  "A": [
+    {"tipo":"empieza","definicion":"Empieza por A: Continente más grande del mundo en extensión y población, que alberga países como China, India, Japón y Rusia.","respuesta":"ASIA"},
+    {"tipo":"empieza","definicion":"Empieza por A: Instrumento de cuerda pulsada de origen griego, con forma triangular y cuerdas verticales, propio de orquestas y música clásica.","respuesta":"ARPA"},
+    {"tipo":"empieza","definicion":"Empieza por A: Desierto más grande del mundo en extensión, situado en el norte de África, con más de 9 millones de kilómetros cuadrados.","respuesta":"SÁHARA"},
+    {"tipo":"empieza","definicion":"Empieza por A: Elemento químico símbolo Au, metal precioso de color amarillo brillante, símbolo de riqueza y utilizado en joyería.","respuesta":"ORO"},
+    {"tipo":"empieza","definicion":"Empieza por A: Escritor argentino autor de 'El Aleph' y 'Ficciones', considerado uno de los grandes de la literatura latinoamericana del siglo XX.","respuesta":"BORGES"}
+  ],
+  "B": [
+    {"tipo":"empieza","definicion":"Empieza por B: Danza clásica teatral de origen italiano y francés, que se realiza con zapatillas de punta y tutú, caracterizada por su elegancia y precisión.","respuesta":"BALLET"},
+    {"tipo":"empieza","definicion":"Empieza por B: Capital de Austria, ciudad natal de Mozart y Beethoven, conocida por su arquitectura barroca y sus cafés históricos.","respuesta":"VIENA"},
+    {"tipo":"empieza","definicion":"Empieza por B: País de África austral sin salida al mar, famoso por el delta del Okavango y una de las mayores densidades de elefantes del mundo.","respuesta":"BOTSUANA"},
+    {"tipo":"empieza","definicion":"Empieza por B: Personaje bíblico que construyó un arca para sobrevivir al diluvio universal junto a su familia y una pareja de cada especie animal.","respuesta":"NOÉ"},
+    {"tipo":"empieza","definicion":"Empieza por B: Volcán activo de Indonesia cuya erupción en 1883 fue una de las más destructivas de la historia, generando un tsunami devastador.","respuesta":"KRAKATOA"}
+  ],
+  "C": [
+    {"tipo":"empieza","definicion":"Empieza por C: Río más largo de Europa, que nace en los Urales rusos y desemboca en el mar Caspio tras recorrer más de 3.500 km.","respuesta":"VOLGA"},
+    {"tipo":"empieza","definicion":"Empieza por C: Instrumento de viento metal, en forma de tubo enrollado, que produce un sonido brillante y es protagonista en fanfarrias y orquestas.","respuesta":"TROMPETA"},
+    {"tipo":"empieza","definicion":"Empieza por C: País de América del Sur cuya capital es Bogotá, el único de ese continente con costas tanto en el Pacífico como en el Atlántico.","respuesta":"COLOMBIA"},
+    {"tipo":"empieza","definicion":"Empieza por C: Científico polaco-francés que descubrió el radio y el polonio, dos veces Premio Nobel, primera mujer en ganar ese galardón.","respuesta":"CURIE"},
+    {"tipo":"empieza","definicion":"Empieza por C: Animal marsupial australiano que se alimenta exclusivamente de hojas de eucalipto y pasa hasta 20 horas al día durmiendo.","respuesta":"KOALA"}
+  ],
+  "D": [
+    {"tipo":"empieza","definicion":"Empieza por D: Figura geométrica plana perfectamente redonda, cuyos puntos equidistan del centro.","respuesta":"CIRCUNFERENCIA"},
+    {"tipo":"empieza","definicion":"Empieza por D: Instrumento de percusión circular formado por un aro con una membrana tensa que se golpea con la mano o baquetas.","respuesta":"PANDERO"},
+    {"tipo":"empieza","definicion":"Empieza por D: País escandinavo con capital en Copenhague, nación natal del escritor Hans Christian Andersen y del físico Niels Bohr.","respuesta":"DINAMARCA"},
+    {"tipo":"empieza","definicion":"Empieza por D: Proceso de separación de una mezcla líquida por calentamiento y posterior condensación de los vapores, usado para obtener alcohol puro.","respuesta":"DESTILACIÓN"},
+    {"tipo":"empieza","definicion":"Empieza por D: Filósofo francés del siglo XVII que proclamó 'Pienso, luego existo' y es considerado padre de la filosofía moderna occidental.","respuesta":"DESCARTES"}
+  ],
+  "E": [
+    {"tipo":"empieza","definicion":"Empieza por E: País de Europa del Norte cuya capital es Tallin, miembro de la Unión Europea y la OTAN, con costa en el mar Báltico.","respuesta":"ESTONIA"},
+    {"tipo":"empieza","definicion":"Empieza por E: Fenómeno astronómico en que la Luna se interpone entre el Sol y la Tierra, bloqueando parcial o totalmente la luz solar.","respuesta":"ECLIPSE"},
+    {"tipo":"empieza","definicion":"Empieza por E: Inventor americano del siglo XIX que desarrolló la bombilla eléctrica, el fonógrafo y más de mil patentes registradas.","respuesta":"EDISON"},
+    {"tipo":"empieza","definicion":"Empieza por E: Animal mamífero de la familia de los équidos, domesticado hace unos 5.000 años, símbolo de velocidad, fuerza y nobleza.","respuesta":"CABALLO"},
+    {"tipo":"empieza","definicion":"Empieza por E: Capital de Etiopía y sede de la Unión Africana, ciudad más poblada del Cuerno de África.","respuesta":"ADÍS ABEBA"}
+  ],
+  "F": [
+    {"tipo":"empieza","definicion":"Empieza por F: Religión monoteísta fundada en Arabia en el siglo VII por el profeta Mahoma, cuyos seguidores rezan cinco veces al día hacia La Meca.","respuesta":"ISLAM"},
+    {"tipo":"empieza","definicion":"Empieza por F: País de Europa central cuya capital es Helsinki, famoso por su sistema educativo, los saunas y sus mil lagos.","respuesta":"FINLANDIA"},
+    {"tipo":"empieza","definicion":"Empieza por F: Ópera italiana compuesta por Verdi en 1887, basada en la obra shakespeariana 'Otelo', protagonizada por un barítono.","respuesta":"FALSTAFF"},
+    {"tipo":"empieza","definicion":"Empieza por F: Moneda común de diecinueve países de la Unión Europea, introducida como moneda física en circulación el 1 de enero de 2002.","respuesta":"EURO"},
+    {"tipo":"empieza","definicion":"Empieza por F: Deporte acuático olímpico practicado con aletas, tubo y máscara, también llamado buceo de superficie o snorkel.","respuesta":"NATACIÓN"}
+  ],
+  "G": [
+    {"tipo":"empieza","definicion":"Empieza por G: Pintor español del Romanticismo, autor de 'Los fusilamientos del 3 de mayo' y las 'Pinturas negras', sordo desde los 46 años.","respuesta":"GOYA"},
+    {"tipo":"empieza","definicion":"Empieza por G: Lago más extenso de África y del mundo entre los de agua dulce, situado en la frontera entre Tanzania, Uganda y Kenia.","respuesta":"VICTORIA"},
+    {"tipo":"empieza","definicion":"Empieza por G: Capital de Georgia, país del Cáucaso, ciudad que fue cuna del líder soviético Iósif Stalin.","respuesta":"TIFLIS"},
+    {"tipo":"empieza","definicion":"Empieza por G: Elemento químico más pesado que existe de forma natural, número atómico 92, utilizado como combustible en centrales nucleares.","respuesta":"URANIO"},
+    {"tipo":"empieza","definicion":"Empieza por G: Explorador portugués que en 1498 completó la primera ruta marítima de Europa a la India rodeando el cabo de Buena Esperanza.","respuesta":"VASCO DE GAMA"}
+  ],
+  "H": [
+    {"tipo":"empieza","definicion":"Empieza por H: Capital de Cuba, ciudad fundada por los españoles en el siglo XVI, famosa por su arquitectura colonial y el ron.","respuesta":"LA HABANA"},
+    {"tipo":"empieza","definicion":"Empieza por H: Flor amarilla gigante originaria de América, cuya semilla produce un aceite vegetal muy utilizado en cocina.","respuesta":"GIRASOL"},
+    {"tipo":"empieza","definicion":"Empieza por H: Escritor americano del siglo XX, premio Nobel de Literatura en 1954, autor de 'El viejo y el mar' y 'Por quién doblan las campanas'.","respuesta":"HEMINGWAY"},
+    {"tipo":"empieza","definicion":"Empieza por H: Proceso por el cual el agua del suelo sube por los tallos de las plantas hasta las hojas, donde se evapora hacia la atmósfera.","respuesta":"TRANSPIRACIÓN"},
+    {"tipo":"empieza","definicion":"Empieza por H: País de América Central con capital en Tegucigalpa, limítrofe con Guatemala, El Salvador y Nicaragua.","respuesta":"HONDURAS"}
+  ],
+  "I": [
+    {"tipo":"empieza","definicion":"Empieza por I: Período geológico de expansión de los casquetes polares, el último de los cuales terminó hace unos 10.000 años.","respuesta":"ERA GLACIAL"},
+    {"tipo":"empieza","definicion":"Empieza por I: Capital de Irán, una de las ciudades más pobladas de Asia occidental, antigua capital del Imperio Persa.","respuesta":"TEHERÁN"},
+    {"tipo":"empieza","definicion":"Empieza por I: Filósofo alemán del siglo XVIII autor de la 'Crítica de la razón pura', piedra angular del idealismo alemán.","respuesta":"KANT"},
+    {"tipo":"empieza","definicion":"Empieza por I: Deporte náutico en el que los participantes reman de pie sobre una tabla usando un remo largo, originario de Hawái.","respuesta":"PADDLE SURF"},
+    {"tipo":"empieza","definicion":"Empieza por I: País insular del Atlántico Norte, el más occidental de Europa, con capital en Reikiavik y energía geotérmica abundante.","respuesta":"ISLANDIA"}
+  ],
+  "J": [
+    {"tipo":"empieza","definicion":"Empieza por J: Ciudad santa del Islam, el Judaísmo y el Cristianismo, situada en Israel y Palestina, escenario de continuo conflicto.","respuesta":"JERUSALÉN"},
+    {"tipo":"empieza","definicion":"Empieza por J: Escritora británica autora de la saga de Harry Potter, una de las series de libros más vendidas de la historia.","respuesta":"J.K. ROWLING"},
+    {"tipo":"empieza","definicion":"Empieza por J: Árbol caducifolio de los bosques templados cuyo fruto es la bellota y cuya madera se usa para fabricar muebles y toneles de vino.","respuesta":"ROBLE"},
+    {"tipo":"empieza","definicion":"Empieza por J: Filósofo griego del siglo IV a.C., discípulo de Antístenes, que vivía en un tonel y le pidió a Alejandro Magno que se apartara del sol.","respuesta":"DIÓGENES"},
+    {"tipo":"empieza","definicion":"Empieza por J: País de América Central cuya capital es Ciudad de Guatemala, el más poblado de la región centroamericana.","respuesta":"GUATEMALA"}
+  ],
+  "K": [
+    {"tipo":"empieza","definicion":"Empieza por K: Arte japonés de arreglo floral que busca la armonía, el equilibrio y la simplidad mediante flores, ramas y hojas.","respuesta":"IKEBANA"},
+    {"tipo":"empieza","definicion":"Empieza por K: País del Golfo Pérsico cuya capital es Kuwait City, invadido por Irak en 1990 y liberado por una coalición internacional en 1991.","respuesta":"KUWAIT"},
+    {"tipo":"empieza","definicion":"Empieza por K: Moneda oficial de Suecia, Noruega y Dinamarca, nombre que significa literalmente 'corona' en los idiomas escandinavos.","respuesta":"CORONA"},
+    {"tipo":"empieza","definicion":"Empieza por K: Reptil de gran tamaño originario de las islas de Indonesia, el lagarto viviente más grande del mundo con hasta 3 metros.","respuesta":"DRAGÓN DE KOMODO"},
+    {"tipo":"empieza","definicion":"Empieza por K: Músico alemán de música electrónica, pionero del género con el grupo Kraftwerk, influyendo en el pop, el techno y el hip-hop.","respuesta":"RALF HÜTTER"}
+  ],
+  "L": [
+    {"tipo":"empieza","definicion":"Empieza por L: Proceso químico por el que un material arde en presencia de oxígeno liberando calor, luz y dióxido de carbono.","respuesta":"COMBUSTIÓN"},
+    {"tipo":"empieza","definicion":"Empieza por L: País báltico cuya capital es Riga, con tradición de canto coral y festivales de música que son Patrimonio de la Humanidad.","respuesta":"LETONIA"},
+    {"tipo":"empieza","definicion":"Empieza por L: Escritor irlandés autor de 'Ulises', obra cumbre del modernismo literario, considerada la novela más difícil en lengua inglesa.","respuesta":"JAMES JOYCE"},
+    {"tipo":"empieza","definicion":"Empieza por L: Enfermedad infecciosa causada por el bacilo de Koch, también llamada tuberculosis, que afecta principalmente a los pulmones.","respuesta":"TUBERCULOSIS"},
+    {"tipo":"empieza","definicion":"Empieza por L: Capital de Portugal, la ciudad más occidental de Europa continental, situada en la desembocadura del río Tajo.","respuesta":"LISBOA"}
+  ],
+  "M": [
+    {"tipo":"empieza","definicion":"Empieza por M: Cordillera que separa Europa de Asia, situada en Rusia, considerada el límite geográfico entre ambos continentes.","respuesta":"MONTES URALES"},
+    {"tipo":"empieza","definicion":"Empieza por M: Compositor austriaco del siglo XVIII, niño prodigio que compuso más de 600 obras entre sinfonías, óperas y conciertos.","respuesta":"MOZART"},
+    {"tipo":"empieza","definicion":"Empieza por M: País del sureste asiático cuya capital es Kuala Lumpur, famoso por sus Torres Petronas y su diversidad étnica.","respuesta":"MALASIA"},
+    {"tipo":"empieza","definicion":"Empieza por M: Pintor holandés del siglo XVII, maestro del claroscuro, autor de 'La ronda de noche' y numerosos autorretratos.","respuesta":"REMBRANDT"},
+    {"tipo":"empieza","definicion":"Empieza por M: Órgano del sistema nervioso central que controla las funciones voluntarias e involuntarias del cuerpo humano.","respuesta":"MÉDULA ESPINAL"}
+  ],
+  "N": [
+    {"tipo":"empieza","definicion":"Empieza por N: Pequeño país enclavado en los Pirineos entre España y Francia, con capital en Andorra la Vella y sin ejército propio.","respuesta":"ANDORRA"},
+    {"tipo":"empieza","definicion":"Empieza por N: País de África occidental con capital en Niamey, uno de los más grandes del continente y de los más pobres del mundo.","respuesta":"NÍGER"},
+    {"tipo":"empieza","definicion":"Empieza por N: Físico y químico inglés que descubrió el gas argón y fue el primero en dividir un núcleo atómico artificialmente.","respuesta":"RUTHERFORD"},
+    {"tipo":"empieza","definicion":"Empieza por N: Ave no voladora de Australia y Nueva Guinea, con plumaje negro, poderosas patas y una cresta ósea en la cabeza.","respuesta":"CASUARIO"},
+    {"tipo":"empieza","definicion":"Empieza por N: Instrumento de navegación marino que permite determinar la posición de un barco midiendo la altitud de los astros.","respuesta":"SEXTANTE"}
+  ],
+  "O": [
+    {"tipo":"empieza","definicion":"Empieza por O: Ciudad de Japón que albergó los Juegos Olímpicos de Verano de 1964 y los de Invierno de 1972, en la isla de Hokkaido.","respuesta":"OSAKA"},
+    {"tipo":"empieza","definicion":"Empieza por O: Reptil marino de gran tamaño que regresa a la misma playa donde nació para poner sus huevos, amenazado de extinción.","respuesta":"TORTUGA MARINA"},
+    {"tipo":"empieza","definicion":"Empieza por O: Teoría económica que defiende el libre mercado y la mínima intervención del Estado, también llamada neoliberalismo o liberalismo económico.","respuesta":"ORDOLIBERALISMO"},
+    {"tipo":"empieza","definicion":"Empieza por O: Deportista jamaicano que ganó tres oros olímpicos en Pekín 2008 y Río 2016 en los 100, 200 metros y relevos, el más rápido de la historia.","respuesta":"USAIN BOLT"},
+    {"tipo":"empieza","definicion":"Empieza por O: Capital de Noruega, ciudad portuaria situada al fondo del fiordo de Oslofjord, sede del Premio Nobel de la Paz.","respuesta":"OSLO"}
+  ],
+  "P": [
+    {"tipo":"empieza","definicion":"Empieza por P: Mamífero herbívoro de China con pelaje blanco y negro, símbolo del Fondo Mundial para la Naturaleza (WWF), en peligro de extinción.","respuesta":"PANDA GIGANTE"},
+    {"tipo":"empieza","definicion":"Empieza por P: País de Europa del Este cuya capital es Varsovia, el más grande de los países que ingresaron en la UE en 2004.","respuesta":"POLONIA"},
+    {"tipo":"empieza","definicion":"Empieza por P: Órgano interno situado junto al estómago que produce insulina para regular el nivel de azúcar en la sangre.","respuesta":"PÁNCREAS"},
+    {"tipo":"empieza","definicion":"Empieza por P: Compositor ruso del Romanticismo, autor de los ballets 'El lago de los cisnes', 'La bella durmiente' y 'El cascanueces'.","respuesta":"CHAIKOVSKI"},
+    {"tipo":"empieza","definicion":"Empieza por P: Fenómeno óptico atmosférico que produce un arco de colores en el cielo cuando la luz solar atraviesa gotas de agua.","respuesta":"ARCO IRIS"}
+  ],
+  "Q": [
+    {"tipo":"empieza","definicion":"Empieza por Q: Capital de Ecuador, ciudad declarada Patrimonio de la Humanidad por su centro histórico colonial, situada a 2.850 metros de altitud.","respuesta":"QUITO"},
+    {"tipo":"empieza","definicion":"Empieza por Q: Procedimiento judicial por el que una empresa declara que no puede pagar sus deudas y solicita protección legal a sus acreedores.","respuesta":"QUIEBRA"},
+    {"tipo":"empieza","definicion":"Empieza por Q: País del Golfo Pérsico con capital en Doha, sede del Mundial de Fútbol de 2022, uno de los países más ricos del mundo por habitante.","respuesta":"CATAR"},
+    {"tipo":"empieza","definicion":"Empieza por Q: Nombre del instrumento de cuerdas pulsadas andino de origen precolombino, similar a una guitarra pequeña de diez cuerdas.","respuesta":"CHARANGO"},
+    {"tipo":"empieza","definicion":"Empieza por Q: Lengua indígena más hablada de América, idioma oficial del Imperio Inca, que todavía la hablan millones de personas en los Andes.","respuesta":"QUECHUA"}
+  ],
+  "R": [
+    {"tipo":"empieza","definicion":"Empieza por R: Pintor italiano del Alto Renacimiento, autor de 'Los desposorios de la Virgen' y de los frescos de las Estancias del Vaticano.","respuesta":"RAFAEL"},
+    {"tipo":"empieza","definicion":"Empieza por R: País de Europa del este cuya capital es Bucarest, bañado por el Danubio y el mar Negro, patria de la leyenda del conde Drácula.","respuesta":"RUMANIA"},
+    {"tipo":"empieza","definicion":"Empieza por R: Proceso de transformación de sustancias orgánicas por acción de microorganismos, que libera malos olores y gases.","respuesta":"PUTREFACCIÓN"},
+    {"tipo":"empieza","definicion":"Empieza por R: Deporte extremo que consiste en descender por un río de corriente rápida sobre una balsa neumática entre varios participantes.","respuesta":"RAFTING"},
+    {"tipo":"empieza","definicion":"Empieza por R: Escritor alemán autor de 'Sin novedad en el frente', novela pacifista sobre la Primera Guerra Mundial publicada en 1929.","respuesta":"REMARQUE"}
+  ],
+  "S": [
+    {"tipo":"empieza","definicion":"Empieza por S: Capital de Arabia Saudí y ciudad más poblada de la Península Arábiga, con la Gran Mezquita de Meca a 80 km.","respuesta":"RIAD"},
+    {"tipo":"empieza","definicion":"Empieza por S: País de Europa central cuya capital es Berna, conocido por su neutralidad, sus relojes, el chocolate y los bancos.","respuesta":"SUIZA"},
+    {"tipo":"empieza","definicion":"Empieza por S: Proceso evolutivo descrito por Darwin por el que los individuos mejor adaptados sobreviven y transmiten sus genes a la descendencia.","respuesta":"SELECCIÓN NATURAL"},
+    {"tipo":"empieza","definicion":"Empieza por S: Pintor español del siglo XX, fundador del surrealismo pictórico, conocido por los relojes blandos de 'La persistencia de la memoria'.","respuesta":"DALÍ"},
+    {"tipo":"empieza","definicion":"Empieza por S: Instrumento de viento de la familia de los cobres, con forma de S, que produce un sonido cálido y se usa en música antigua y barroca.","respuesta":"SERPENTÓN"}
+  ],
+  "T": [
+    {"tipo":"empieza","definicion":"Empieza por T: Capital de Marruecos, ciudad costera del Atlántico, conocida por su medina histórica y su universidad, la más antigua del mundo.","respuesta":"RABAT"},
+    {"tipo":"empieza","definicion":"Empieza por T: Instrumento musical de viento de cobre, con vara corredera para cambiar las notas, imprescindible en orquestas y bandas de jazz.","respuesta":"TROMBÓN"},
+    {"tipo":"empieza","definicion":"Empieza por T: País de Asia central sin salida al mar, antigua república soviética cuya capital es Asjabad, rico en gas natural.","respuesta":"TURKMENISTÁN"},
+    {"tipo":"empieza","definicion":"Empieza por T: Escritor ruso del siglo XIX, autor de 'Padres e hijos', primera novela que utiliza el término 'nihilismo' en un contexto filosófico.","respuesta":"TURGUÉNEV"},
+    {"tipo":"empieza","definicion":"Empieza por T: Pez cartilaginoso marino depredador, el más temido del océano, con varias filas de dientes que se renuevan continuamente.","respuesta":"TIBURÓN"}
+  ],
+  "U": [
+    {"tipo":"empieza","definicion":"Empieza por U: País de África oriental sin salida al mar, cuya capital es Kampala, con la mayor parte del lago Victoria en su territorio.","respuesta":"UGANDA"},
+    {"tipo":"empieza","definicion":"Empieza por U: Arma de destrucción masiva basada en la fisión o fusión nuclear, cuya primera detonación bélica fue sobre Hiroshima en agosto de 1945.","respuesta":"BOMBA ATÓMICA"},
+    {"tipo":"empieza","definicion":"Empieza por U: Figura geométrica tridimensional con todos sus puntos equidistantes del centro, como un balón de fútbol perfectamente redondo.","respuesta":"ESFERA"},
+    {"tipo":"empieza","definicion":"Empieza por U: País de América del Sur cuya capital es Montevideo, uno de los más estables políticamente de la región, entre Argentina y Brasil.","respuesta":"URUGUAY"},
+    {"tipo":"empieza","definicion":"Empieza por U: Acuerdo comercial firmado en 1994 entre México, Estados Unidos y Canadá, renovado en 2020 como T-MEC.","respuesta":"TLCAN"}
+  ],
+  "V": [
+    {"tipo":"empieza","definicion":"Empieza por V: Explorador italiano que dio nombre al continente americano al sugerir que las tierras descubiertas por Colón eran un Nuevo Mundo.","respuesta":"AMÉRICO VESPUCIO"},
+    {"tipo":"empieza","definicion":"Empieza por V: Deporte de equipo que se juega en una pista con una red en el centro, con seis jugadores por lado que no pueden dejar caer el balón.","respuesta":"VOLEIBOL"},
+    {"tipo":"empieza","definicion":"Empieza por V: País de América del Sur con las mayores reservas de petróleo del mundo, cuya capital es Caracas, en el norte del continente.","respuesta":"VENEZUELA"},
+    {"tipo":"empieza","definicion":"Empieza por V: Órgano de las plantas que transporta la savia elaborada desde las hojas al resto de la planta, formando el tejido vascular.","respuesta":"FLOEMA"},
+    {"tipo":"empieza","definicion":"Empieza por V: Período histórico europeo entre la caída del Imperio Romano de Occidente (476) y la toma de Constantinopla por los turcos (1453).","respuesta":"EDAD MEDIA"}
+  ],
+  "W": [
+    {"tipo":"empieza","definicion":"Empieza por W: Compositor austriaco del siglo XX, discípulo de Schoenberg y pionero del dodecafonismo, autor de obras de extrema brevedad y precisión.","respuesta":"WEBERN"},
+    {"tipo":"empieza","definicion":"Empieza por W: Capital de Polonia, destruida casi en su totalidad durante la Segunda Guerra Mundial y reconstruida fielmente, Patrimonio de la Humanidad.","respuesta":"VARSOVIA"},
+    {"tipo":"empieza","definicion":"Empieza por W: Escritor irlandés del siglo XIX, autor de 'El retrato de Dorian Gray' y la obra de teatro 'La importancia de llamarse Ernesto'.","respuesta":"OSCAR WILDE"},
+    {"tipo":"empieza","definicion":"Empieza por W: Físico alemán que descubrió los rayos X en 1895, recibiendo el primer Premio Nobel de Física de la historia en 1901.","respuesta":"RÖNTGEN"},
+    {"tipo":"empieza","definicion":"Empieza por W: Torneo internacional de tenis disputado en hierba en Londres desde 1877, el más antiguo y prestigioso del mundo.","respuesta":"WIMBLEDON"}
+  ],
+  "X": [
+    {"tipo":"empieza","definicion":"Empieza por X: Proceso de reproducción de documentos mediante electricidad estática y partículas de carbono, inventado por Chester Carlson en 1938.","respuesta":"XEROGRAFÍA"},
+    {"tipo":"empieza","definicion":"Empieza por X: Filósofo griego del siglo V a.C., discípulo de Sócrates, que describió sus obras en la 'Anábasis', relato de una expedición militar persa.","respuesta":"JENOFONTE"},
+    {"tipo":"empieza","definicion":"Empieza por X: Gas noble de número atómico 54, usado en lámparas de flash fotográfico y en la propulsión iónica de naves espaciales.","respuesta":"XENÓN"},
+    {"tipo":"empieza","definicion":"Empieza por X: Instrumento de percusión con láminas de metal (no madera) afinadas, frecuente en la música de marcha y orquestas escolares.","respuesta":"METALÓFONO"},
+    {"tipo":"empieza","definicion":"Empieza por X: Técnica pictórica consistente en grabar en relieve sobre una plancha de madera para imprimir imágenes con tinta.","respuesta":"XILOGRAFÍA"}
+  ],
+  "Y": [
+    {"tipo":"empieza","definicion":"Empieza por Y: Ciudad de Rusia, a orillas del Volga, donde tuvo lugar una de las batallas más decisivas de la Segunda Guerra Mundial en 1942-43.","respuesta":"VOLGOGRADO"},
+    {"tipo":"empieza","definicion":"Empieza por Y: Moneda oficial del Japón desde 1871, una de las principales divisas de reserva del mundo junto al dólar y el euro.","respuesta":"YEN"},
+    {"tipo":"empieza","definicion":"Empieza por Y: País de Europa central cuya existencia terminó en 1992 al desintegrarse en varios estados independientes, entre ellos Serbia y Croacia.","respuesta":"YUGOSLAVIA"},
+    {"tipo":"empieza","definicion":"Empieza por Y: Arte marcial coreano, deporte olímpico desde Seúl 1988, caracterizado por sus poderosas y acrobáticas patadas altas.","respuesta":"TAEKWONDO"},
+    {"tipo":"empieza","definicion":"Empieza por Y: Península de México donde se desarrolló la civilización maya, conocida hoy por Chichén Itzá y las playas de Cancún.","respuesta":"YUCATÁN"}
+  ],
+  "Z": [
+    {"tipo":"empieza","definicion":"Empieza por Z: Pintor español del siglo XX, cofundador del cubismo junto a Braque y Georges, nacido en Málaga como Pablo Ruiz.","respuesta":"PICASSO"},
+    {"tipo":"empieza","definicion":"Empieza por Z: País de África austral cuya capital es Harare, que sufrió una hiperinflación devastadora en los años 2000 bajo el régimen de Mugabe.","respuesta":"ZIMBABUE"},
+    {"tipo":"empieza","definicion":"Empieza por Z: Gran río de África meridional que forma las cataratas Victoria, una de las más grandes del mundo, en la frontera entre Zambia y Zimbabue.","respuesta":"ZAMBEZE"},
+    {"tipo":"empieza","definicion":"Empieza por Z: Nombre del fundador de la religión persa más antigua, el zoroastrismo, que predica el dualismo entre el bien y el mal.","respuesta":"ZARATUSTRA"},
+    {"tipo":"empieza","definicion":"Empieza por Z: Ciudad italiana de Venecia donde Napoleón firmó el tratado de 1797 que puso fin a la Primera Campaña de Italia.","respuesta":"CAMPOFORMIO"}
+  ]
+}

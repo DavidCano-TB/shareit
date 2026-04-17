@@ -1,0 +1,91 @@
+{
+  "editor.formatOnSave": true,
+  "editor.fontSize": 14,
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.rulers": [88, 120],
+  "editor.wordWrap": "on",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnSave": true
+  },
+
+  "python.analysis.typeCheckingMode": "basic",
+  "python.terminal.activateEnvironment": true,
+
+  "sqltools.connections": [
+    {
+      "name": "users.db",
+      "driver": "SQLite",
+      "database": "${workspaceFolder}/data/users.db"
+    },
+    {
+      "name": "transactions.db",
+      "driver": "SQLite",
+      "database": "${workspaceFolder}/data/transactions.db"
+    },
+    {
+      "name": "stats.db",
+      "driver": "SQLite",
+      "database": "${workspaceFolder}/data/stats.db"
+    },
+    {
+      "name": "messages.db",
+      "driver": "SQLite",
+      "database": "${workspaceFolder}/data/messages.db"
+    }
+  ],
+
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/venv": true,
+    "**/.git": false,
+    "dvdcoin_bank_windows": true
+  },
+
+  "files.watcherExclude": {
+    "**/venv/**": true,
+    "**/__pycache__/**": true,
+    "**/data/*.db-wal": true,
+    "**/data/*.db-shm": true
+  },
+
+  "search.exclude": {
+    "**/venv": true,
+    "**/__pycache__": true,
+    "**/node_modules": true
+  },
+
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+
+  "todo-tree.general.tags": [
+    "TODO", "FIXME", "HACK", "NOTE", "VIDEO", "STREAM", "AUDIO"
+  ],
+  "todo-tree.highlights.defaultHighlight": {
+    "icon": "alert",
+    "type": "text",
+    "foreground": "#D4A843"
+  },
+
+  "liveServer.settings.port": 5501,
+  "liveServer.settings.root": "/",
+
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.colorTheme": "One Dark Pro",
+
+  "editor.minimap.enabled": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+
+  "remote.SSH.defaultExtensions": [
+    "ms-python.python",
+    "ms-python.debugpy",
+    "alexcvzz.vscode-sqlite"
+  ]
+}

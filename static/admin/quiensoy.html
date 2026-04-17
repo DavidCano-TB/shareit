@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#04040A">
+<title>Admin — ¿Quién soy?</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/admin/_base.css">
+<style>
+.charHint{display:none;margin-top:8px;padding:8px 12px;background:rgba(212,168,67,.06);
+  border:1px solid var(--b1);border-radius:var(--r);font-size:.62rem;color:var(--text2);line-height:1.5}
+.charHint strong{color:var(--gold2)}
+.charHint.show{display:block}
+.sugg{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.suggBtn{background:rgba(212,168,67,.08);border:1px solid var(--b1);border-radius:12px;
+  padding:3px 9px;color:var(--gold2);font-size:.6rem;cursor:pointer;transition:.15s}
+.suggBtn:hover{background:rgba(212,168,67,.18)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <a class="hdrBack" href="/" >← Admin</a>
+  <span class="hdrIcon">🎭</span>
+  <div class="hdrTitle">¿Quién soy?</div>
+  <span class="badge off" id="badge">—</span>
+</div>
+
+<div class="wrap">
+
+  <!-- Status -->
+  <div class="section">
+    <div class="sTitle">Estado del juego</div>
+    <div class="statusRow">
+      <div class="statusDot off" id="dot"></div>
+      <div class="statusText"><strong id="statusText">Cargando…</strong></div>
+    </div>
+    <div class="btnRow">
+      <button class="btn btnG btnSm" id="btnOn"   onclick="toggle(true)"  style="display:none">▶ Activar</button>
+      <button class="btn btnR btnSm" id="btnOff"  onclick="toggle(false)" style="display:none">■ Desactivar</button>
+      <button class="btn btnS btnSm" id="btnOpen" onclick="openGame()"    style="display:none">↗ Abrir juego</button>
+      <button class="btn btnO btnSm" id="btnReset" onclick="resetGame()" style="display:none">↺ Reiniciar</button>
+    </div>
+    <div class="alert" id="alert1"></div>
+  </div>
+
+  <!-- Setup -->
+  <div class="section">
+    <div class="sTitle">⚙ Configurar nueva partida</div>
+
+    <!-- Character -->
+    <div style="margin-bottom:14px">
+      <div class="lbl">🎭 Personaje secreto</div>
+      <div style="display:flex;gap:8px">
+        <input class="inp" id="charIn" type="text" autocomplete="off" spellcheck="false"
+          placeholder="Mario Bros, Cleopatra, Sherlock Holmes…"
+          oninput="onCharInput()" style="flex:1">
+        <button class="btn btnS btnSm" id="btnVerify" onclick="verifyChar()">🔍 Verificar</button>
+      </div>
+      <div class="charHint" id="charHint"></div>
+    </div>
+
+    <!-- Players -->
+    <div class="lbl">👥 Jugadores (máx 10)</div>
+    <div class="acWrap">
+      <input class="inp" id="acIn" type="text" autocomplete="off"
+        placeholder="🔍 Buscar usuario…"
+        oninput="acFilter()" onkeydown="acKey(event)" onfocus="acFilter()">
+      <div class="acDrop" id="acDrop"></div>
+    </div>
+    <div class="pills" id="pills"><span style="font-size:.62rem;color:var(--text3)">Añade jugadores…</span></div>
+    <div class="pillCount" id="pillCount">0 / 10</div>
+
+    <button class="btn btnG w100" id="btnStart" onclick="startGame()" disabled style="margin-top:14px">
+      ▶ Iniciar partida
+    </button>
+    <div class="alert" id="alert2"></div>
+  </div>
+
+</div>
+
+<script>
+'use strict';
+const token = localStorage.getItem('dvd_token');
+let allUsers=[], players=[], acIdx=-1, enabled=false, verTimer=null;
+
+async function api(method, path, body) {
+  const r = await fetch(path, {
+    method, headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,'ngrok-skip-browser-warning':'1'},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!r.ok) { const d=await r.json().catch(()=>{}); throw new Error(d?.detail||'Error '+r.status); }
+  return r.json();
+}
+
+function showAlert(id, msg, type='err') {
+  const el=document.getElementById(id);
+  el.textContent=msg; el.className='alert on '+type;
+  setTimeout(()=>{ el.className='alert'; },4000);
+}
+
+async function load() {
+  if (!token) { location.href='/'; return; }
+  // Verify admin role
+  try {
+    const me = await api('GET', '/api/me');
+    if (!me.is_admin) { location.href='/'; return; }
+  } catch { location.href='/'; return; }
+  try {
+    const [status, users] = await Promise.all([
+      api('GET','/api/quiensoy/status'),
+      api('GET','/api/quiensoy/users'),
+    ]);
+    enabled=!!status.enabled; allUsers=users||[];
+    updateStatus();
+  } catch(e) { showAlert('alert1',e.message); }
+}
+
+function updateStatus() {
+  document.getElementById('dot').className='statusDot '+(enabled?'on':'off');
+  document.getElementById('badge').textContent=enabled?'🟢 Activo':'⚫ Desactivado';
+  document.getElementById('badge').className='badge '+(enabled?'on':'off');
+  document.getElementById('statusText').textContent=enabled?'Partida activa':'Juego desactivado';
+  document.getElementById('btnOn').style.display=enabled?'none':'';
+  document.getElementById('btnOff').style.display=enabled?'':'none';
+  document.getElementById('btnOpen').style.display=enabled?'':'none';
+  document.getElementById('btnReset').style.display=enabled?'':'none';
+}
+
+async function toggle(on) {
+  try {
+    await api('POST','/api/quiensoy/toggle',{enabled:on});
+    enabled=on; updateStatus();
+    showAlert('alert1',on?'✓ Quién Soy activado':'Quién Soy desactivado','ok');
+  } catch(e) { showAlert('alert1',e.message); }
+}
+
+function openGame() {
+  window.open('/quiensoy?token='+encodeURIComponent(token),'_blank');
+}
+
+async function resetGame() {
+  if (!confirm('¿Reiniciar la partida actual?')) return;
+  try {
+    await api('POST','/api/quiensoy/toggle',{enabled:false});
+    await api('POST','/api/quiensoy/toggle',{enabled:true});
+    enabled=true; updateStatus();
+    showAlert('alert1','✓ Partida reiniciada','ok');
+  } catch(e) { showAlert('alert1',e.message); }
+}
+
+/* Character verify */
+function onCharInput() {
+  clearTimeout(verTimer);
+  document.getElementById('charHint').classList.remove('show');
+  checkStartBtn();
+  verTimer = setTimeout(verifyChar, 1400);
+}
+
+async function verifyChar() {
+  const name = document.getElementById('charIn').value.trim();
+  if (name.length < 2) return;
+  const btn = document.getElementById('btnVerify');
+  const hint = document.getElementById('charHint');
+  btn.textContent='⏳'; btn.disabled=true;
+  try {
+    const d = await api('GET','/api/quiensoy/verify-character?name='+encodeURIComponent(name));
+    hint.classList.add('show');
+    if (d.valid) {
+      document.getElementById('charIn').value = d.canonical;
+      hint.innerHTML = '<strong>✓ '+esc(d.canonical)+'</strong>';
+      if (d.hint) hint.innerHTML += ' — '+esc(d.hint);
+      if (d.suggestions?.length) {
+        hint.innerHTML += '<div class="sugg">'+d.suggestions.map(s =>
+          `<button class="suggBtn" onclick="useSugg('${esc(s)}')">${esc(s)}</button>`).join('')+'</div>';
+      }
+    } else {
+      hint.innerHTML = '<strong style="color:var(--orange)">⚠ No reconocido — verifica el nombre</strong>';
+    }
+  } catch(e) {
+    hint.classList.remove('show');
+  }
+  btn.textContent='🔍 Verificar'; btn.disabled=false;
+  checkStartBtn();
+}
+
+function useSugg(name) {
+  document.getElementById('charIn').value = name;
+  onCharInput();
+}
+
+/* Players */
+function acFilter() {
+  const q=document.getElementById('acIn').value.trim().toLowerCase();
+  const dd=document.getElementById('acDrop');
+  acIdx=-1;
+  if (!q) { dd.classList.remove('open'); return; }
+  const hits=allUsers.filter(u=>!players.includes(u)&&u.toLowerCase().includes(q)).slice(0,8);
+  if (!hits.length) { dd.classList.remove('open'); return; }
+  dd.innerHTML=hits.map(u=>{
+    const p=u.toLowerCase().indexOf(q);
+    const h=p>=0?u.slice(0,p)+'<b>'+u.slice(p,p+q.length)+'</b>'+u.slice(p+q.length):u;
+    return `<div class="acItem" onmousedown="event.preventDefault();addPlayer('${u}')">@${h}</div>`;
+  }).join('');
+  dd.classList.add('open');
+}
+
+function acKey(e) {
+  const items=document.querySelectorAll('#acDrop .acItem');
+  if (e.key==='ArrowDown') { e.preventDefault(); acIdx=Math.min(acIdx+1,items.length-1); items.forEach((r,i)=>r.classList.toggle('hi',i===acIdx)); }
+  else if (e.key==='ArrowUp') { e.preventDefault(); acIdx=Math.max(acIdx-1,0); items.forEach((r,i)=>r.classList.toggle('hi',i===acIdx)); }
+  else if (e.key==='Enter') { e.preventDefault(); if(acIdx>=0&&items[acIdx])items[acIdx].dispatchEvent(new Event('mousedown')); }
+  else if (e.key==='Escape') document.getElementById('acDrop').classList.remove('open');
+}
+
+function addPlayer(u) {
+  if (!u||players.includes(u)||players.length>=10) return;
+  players.push(u);
+  document.getElementById('acIn').value='';
+  document.getElementById('acDrop').classList.remove('open');
+  renderPills();
+}
+
+function removePlayer(i) { players.splice(i,1); renderPills(); }
+
+function renderPills() {
+  const el=document.getElementById('pills');
+  el.innerHTML=players.length
+    ?players.map((u,i)=>`<span class="pill">@${u}<button class="pillX" onclick="removePlayer(${i})">✕</button></span>`).join('')
+    :'<span style="font-size:.62rem;color:var(--text3)">Añade jugadores…</span>';
+  document.getElementById('pillCount').textContent=players.length+' / 10';
+  checkStartBtn();
+}
+
+function checkStartBtn() {
+  const char=document.getElementById('charIn').value.trim();
+  document.getElementById('btnStart').disabled=!char||!players.length;
+}
+
+async function startGame() {
+  const character=document.getElementById('charIn').value.trim();
+  if (!character||!players.length) { showAlert('alert2','Falta personaje o jugadores'); return; }
+  try {
+    await api('POST','/api/quiensoy/setup',{character,players:players.slice()});
+    enabled=true; updateStatus();
+    showAlert('alert2','✓ Partida iniciada — ¡abre el juego!','ok');
+    setTimeout(openGame,600);
+  } catch(e) { showAlert('alert2',e.message); }
+}
+
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+load();
+</script>
+</body>
+</html>

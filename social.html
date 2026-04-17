@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DVDcoin Social</title>
+<style>
+:root {
+  --gold: #D4A843;
+  --gold-d: #b8922e;
+  --bg: #0f0f13;
+  --bg2: #1a1a22;
+  --bg3: #23232e;
+  --border: #2e2e3a;
+  --text: #e8e8f0;
+  --text2: #9090a8;
+  --red: #e05a6a;
+  --green: #4caf82;
+  --blue: #5b8af0;
+  --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+
+/* Layout */
+.app { display: grid; grid-template-columns: 240px 1fr 300px; gap: 0; min-height: 100vh; max-width: 1400px; margin: 0 auto; }
+@media(max-width:1100px){ .app { grid-template-columns: 200px 1fr; } .sidebar-right { display:none; } }
+@media(max-width:700px){ .app { grid-template-columns: 1fr; } .sidebar-left { display:none; } }
+
+/* Sidebar izquierda */
+.sidebar-left { border-right: 1px solid var(--border); padding: 20px 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.logo { color: var(--gold); font-size: 22px; font-weight: 800; margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius); cursor: pointer; transition: background .15s; color: var(--text2); font-size: 15px; margin-bottom: 4px; text-decoration: none; }
+.nav-item:hover, .nav-item.active { background: var(--bg3); color: var(--text); }
+.nav-item span.icon { font-size: 20px; width: 24px; text-align: center; }
+.nav-item .label { font-weight: 500; }
+.badge { background: var(--red); color: white; font-size: 11px; padding: 2px 6px; border-radius: 10px; margin-left: auto; }
+
+/* Feed central */
+.feed { border-right: 1px solid var(--border); }
+.feed-header { position: sticky; top: 0; background: rgba(15,15,19,.92); backdrop-filter: blur(12px); padding: 16px 20px; border-bottom: 1px solid var(--border); z-index: 10; }
+.feed-header h2 { font-size: 18px; font-weight: 700; }
+
+/* Composer */
+.composer { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.composer-row { display: flex; gap: 12px; align-items: flex-start; }
+.avatar-sm { width: 40px; height: 40px; border-radius: 50%; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; overflow: hidden; }
+.avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
+.composer-box { flex: 1; }
+textarea { width: 100%; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; color: var(--text); font-size: 15px; resize: none; outline: none; transition: border-color .2s; font-family: inherit; }
+textarea:focus { border-color: var(--gold); }
+.composer-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.btn { padding: 8px 16px; border-radius: 999px; border: none; cursor: pointer; font-size: 14px; font-weight: 600; transition: all .15s; }
+.btn-gold { background: var(--gold); color: #111; }
+.btn-gold:hover { background: var(--gold-d); }
+.btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--bg3); color: var(--text); }
+.btn-danger { background: var(--red); color: white; }
+.btn-sm { padding: 5px 12px; font-size: 13px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.icon-btn { background: none; border: none; cursor: pointer; color: var(--text2); font-size: 18px; padding: 6px; border-radius: 8px; transition: background .15s; }
+.icon-btn:hover { background: var(--bg3); color: var(--gold); }
+
+/* Posts */
+.post-card { padding: 16px 20px; border-bottom: 1px solid var(--border); transition: background .1s; }
+.post-card:hover { background: rgba(255,255,255,.015); }
+.post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.post-author { font-weight: 600; font-size: 15px; cursor: pointer; }
+.post-author:hover { color: var(--gold); }
+.post-time { color: var(--text2); font-size: 13px; }
+.post-content { font-size: 15px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+.post-media { margin-top: 10px; border-radius: var(--radius); overflow: hidden; max-height: 400px; }
+.post-media img, .post-media video { width: 100%; max-height: 400px; object-fit: cover; display: block; }
+.post-media audio { width: 100%; margin-top: 8px; }
+.post-actions { display: flex; gap: 4px; margin-top: 10px; }
+.post-action-btn { background: none; border: none; color: var(--text2); cursor: pointer; padding: 6px 10px; border-radius: 999px; font-size: 13px; display: flex; align-items: center; gap: 5px; transition: all .15s; }
+.post-action-btn:hover { background: rgba(212,168,67,.1); color: var(--gold); }
+.post-action-btn.liked { color: var(--red); }
+.post-action-btn.liked:hover { background: rgba(224,90,106,.1); }
+.reactions-row { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+.reaction-chip { background: var(--bg3); border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px; font-size: 13px; cursor: pointer; transition: border-color .15s; }
+.reaction-chip:hover { border-color: var(--gold); }
+
+/* Comments */
+.comments-section { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.comment-item { display: flex; gap: 8px; margin-bottom: 8px; }
+.comment-body { background: var(--bg3); padding: 8px 12px; border-radius: 12px; flex: 1; }
+.comment-author { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.comment-text { font-size: 14px; line-height: 1.5; }
+.comment-input-row { display: flex; gap: 8px; margin-top: 8px; }
+.comment-input-row input { flex: 1; background: var(--bg3); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; color: var(--text); font-size: 14px; outline: none; }
+.comment-input-row input:focus { border-color: var(--gold); }
+
+/* Sidebar derecha */
+.sidebar-right { padding: 20px 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.widget { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+.widget h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: .5px; font-size: 12px; }
+.room-card { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.room-card:last-child { border-bottom: none; }
+.room-title { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+.room-meta { font-size: 12px; color: var(--text2); }
+.live-dot { display: inline-block; width: 7px; height: 7px; background: var(--red); border-radius: 50%; margin-right: 5px; animation: blink 1.2s infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+
+/* Live Room */
+.room-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.room-modal { background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; width: 100%; max-width: 960px; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column; }
+.room-modal-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.room-modal-body { flex: 1; overflow: hidden; display: flex; flex-direction: column; padding: 16px; gap: 12px; }
+.video-grid { display: grid; gap: 10px; flex: 1; overflow: hidden; }
+.video-grid.count-1 { grid-template-columns: 1fr; }
+.video-grid.count-2 { grid-template-columns: 1fr 1fr; }
+.video-grid.count-3 { grid-template-columns: 1fr 1fr 1fr; }
+.video-grid.count-4 { grid-template-columns: 1fr 1fr; }
+.video-tile { background: var(--bg3); border-radius: var(--radius); overflow: hidden; position: relative; min-height: 150px; }
+.video-tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-tile-label { position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,.7); padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.room-controls { display: flex; gap: 10px; justify-content: center; padding: 10px 0; }
+.ctrl-btn { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; transition: all .15s; }
+.ctrl-btn.active { background: var(--bg3); color: var(--text); }
+.ctrl-btn.active:hover { background: var(--bg3); filter: brightness(1.2); }
+.ctrl-btn.inactive { background: var(--red); color: white; }
+.ctrl-btn.end { background: var(--red); color: white; width: 56px; height: 56px; }
+.room-chat { border-top: 1px solid var(--border); padding-top: 10px; max-height: 200px; overflow-y: auto; }
+.room-chat-msg { font-size: 13px; padding: 3px 0; }
+.room-chat-msg .from { font-weight: 600; color: var(--gold); margin-right: 6px; }
+
+/* Profile modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal { background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; }
+.modal-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.modal-body { padding: 20px; }
+.profile-banner { height: 120px; background: linear-gradient(135deg, var(--gold-d), #5b4a1a); border-radius: var(--radius) var(--radius) 0 0; }
+.profile-info { padding: 0 20px 20px; margin-top: -30px; }
+.profile-avatar { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--bg2); background: var(--bg3); overflow: hidden; font-size: 28px; display: flex; align-items: center; justify-content: center; }
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.profile-stats { display: flex; gap: 24px; margin: 12px 0; }
+.profile-stat { text-align: center; cursor: pointer; }
+.profile-stat strong { display: block; font-size: 18px; font-weight: 700; }
+.profile-stat span { font-size: 12px; color: var(--text2); }
+.follow-btn { min-width: 100px; }
+
+/* Toast */
+.toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.toast { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 16px; font-size: 14px; pointer-events: auto; animation: slideIn .3s ease; max-width: 300px; }
+.toast.success { border-left: 3px solid var(--green); }
+.toast.error   { border-left: 3px solid var(--red); }
+.toast.info    { border-left: 3px solid var(--gold); }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } }
+
+/* Notifications panel */
+.notif-panel { position: fixed; right: 0; top: 0; bottom: 0; width: 360px; background: var(--bg2); border-left: 1px solid var(--border); z-index: 60; overflow-y: auto; transform: translateX(100%); transition: transform .3s ease; padding: 20px; }
+.notif-panel.open { transform: translateX(0); }
+.notif-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.notif-item.unread { background: rgba(212,168,67,.05); }
+.notif-from { font-weight: 600; color: var(--gold); }
+
+/* Loading */
+.loading { text-align: center; padding: 40px; color: var(--text2); }
+.spinner { display: inline-block; width: 28px; height: 28px; border: 3px solid var(--border); border-top-color: var(--gold); border-radius: 50%; animation: spin .7s linear infinite; margin-bottom: 8px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Tabs */
+.tabs { display: flex; border-bottom: 1px solid var(--border); }
+.tab { padding: 14px 20px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text2); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all .15s; }
+.tab.active { color: var(--text); border-bottom-color: var(--gold); }
+.tab:hover { color: var(--text); }
+
+/* Empty state */
+.empty { text-align: center; padding: 60px 20px; color: var(--text2); }
+.empty .icon { font-size: 48px; margin-bottom: 12px; }
+
+/* Search bar */
+.search-bar { padding: 12px 20px; border-bottom: 1px solid var(--border); }
+.search-input { width: 100%; background: var(--bg3); border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; color: var(--text); font-size: 14px; outline: none; }
+.search-input:focus { border-color: var(--gold); }
+
+/* User suggestion chip */
+.user-chip { display: flex; align-items: center; gap: 10px; padding: 8px 0; cursor: pointer; }
+.user-chip:hover .chip-name { color: var(--gold); }
+.chip-name { font-size: 14px; font-weight: 600; }
+.chip-sub { font-size: 12px; color: var(--text2); }
+
+/* Emoji reactions panel */
+.emoji-panel { display: flex; gap: 6px; flex-wrap: wrap; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px; position: absolute; z-index: 20; bottom: 36px; left: 0; }
+.emoji-btn { font-size: 20px; cursor: pointer; padding: 4px; border-radius: 6px; border: none; background: none; transition: transform .1s; }
+.emoji-btn:hover { transform: scale(1.3); }
+
+/* Responsive adjustments */
+@media(max-width:700px) {
+  .composer { padding: 12px; }
+  .post-card { padding: 12px; }
+  .room-modal { max-width: 100%; border-radius: 16px 16px 0 0; position: fixed; bottom: 0; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ───── SIDEBAR IZQUIERDA ───── -->
+  <nav class="sidebar-left" id="sidebarLeft">
+    <div class="logo">🪙 DVDcoin</div>
+    <a class="nav-item active" data-view="feed" onclick="setView('feed')">
+      <span class="icon">🏠</span><span class="label">Inicio</span>
+    </a>
+    <a class="nav-item" data-view="explore" onclick="setView('explore')">
+      <span class="icon">🔍</span><span class="label">Explorar</span>
+    </a>
+    <a class="nav-item" data-view="rooms" onclick="setView('rooms')">
+      <span class="icon">🎥</span><span class="label">En directo</span>
+    </a>
+    <a class="nav-item" data-view="notifications" onclick="setView('notifications')">
+      <span class="icon">🔔</span><span class="label">Notificaciones</span>
+      <span class="badge" id="notifBadge" style="display:none">0</span>
+    </a>
+    <a class="nav-item" data-view="profile" onclick="setView('profile',currentUser)">
+      <span class="icon">👤</span><span class="label">Mi perfil</span>
+    </a>
+    <hr style="border:none;border-top:1px solid var(--border);margin:12px 0">
+    <a class="nav-item" href="/" style="color:var(--text2)">
+      <span class="icon">🏦</span><span class="label">DVDcoin Bank</span>
+    </a>
+    <a class="nav-item" href="/messages" style="color:var(--text2)">
+      <span class="icon">💬</span><span class="label">Mensajes</span>
+    </a>
+  </nav>
+
+  <!-- ───── FEED CENTRAL ───── -->
+  <main class="feed" id="mainFeed">
+    <div class="feed-header">
+      <h2 id="feedTitle">Para ti</h2>
+    </div>
+    <div id="feedContent">
+      <div class="loading"><div class="spinner"></div><br>Cargando...</div>
+    </div>
+  </main>
+
+  <!-- ───── SIDEBAR DERECHA ───── -->
+  <aside class="sidebar-right">
+    <!-- Buscar -->
+    <div class="widget">
+      <input class="search-input" placeholder="🔍 Buscar usuarios o posts..." id="globalSearch" oninput="debounceSearch(this.value)">
+      <div id="searchResults" style="margin-top:8px"></div>
+    </div>
+    <!-- Salas en directo -->
+    <div class="widget" id="liveRoomsWidget">
+      <h3>🔴 En directo</h3>
+      <div id="liveRoomsList"><div style="color:var(--text2);font-size:13px">Sin streams activos</div></div>
+      <button class="btn btn-gold btn-sm" style="width:100%;margin-top:10px" onclick="openCreateRoom()">+ Iniciar stream</button>
+    </div>
+    <!-- Sugerencias -->
+    <div class="widget" id="suggestWidget">
+      <h3>✨ A quién seguir</h3>
+      <div id="suggestList"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- ───── TOAST ───── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ───── MODAL DE PERFIL ───── -->
+<div class="modal-overlay" id="profileModal" style="display:none" onclick="if(event.target===this)closeModal('profileModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <span id="profileModalTitle">Perfil</span>
+      <button class="icon-btn" onclick="closeModal('profileModal')">✕</button>
+    </div>
+    <div id="profileModalBody"></div>
+  </div>
+</div>
+
+<!-- ───── SALA EN DIRECTO ───── -->
+<div class="room-overlay" id="roomOverlay" style="display:none">
+  <div class="room-modal">
+    <div class="room-modal-header">
+      <div>
+        <span class="live-dot"></span>
+        <span id="roomTitle" style="font-weight:700">Stream en directo</span>
+        <span id="roomCount" style="color:var(--text2);font-size:13px;margin-left:8px"></span>
+      </div>
+      <button class="icon-btn" onclick="leaveRoom()">✕</button>
+    </div>
+    <div class="room-modal-body">
+      <div id="videoGrid" class="video-grid count-1"></div>
+      <div class="room-controls">
+        <button class="ctrl-btn active" id="btnMic" onclick="toggleMic()" title="Micrófono">🎤</button>
+        <button class="ctrl-btn active" id="btnCam" onclick="toggleCam()" title="Cámara">📷</button>
+        <button class="ctrl-btn active" id="btnScreen" onclick="toggleScreen()" title="Compartir pantalla">🖥️</button>
+        <button class="ctrl-btn end" onclick="leaveRoom()" title="Salir">📵</button>
+      </div>
+      <div class="room-chat" id="roomChatMessages"></div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <input class="search-input" placeholder="Escribe un mensaje..." id="roomChatInput" style="flex:1"
+               onkeydown="if(event.key==='Enter')sendRoomChat()">
+        <button class="btn btn-gold btn-sm" onclick="sendRoomChat()">↵</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ──────────────────────────────────────────────────────────────────────────────
+// ESTADO GLOBAL
+// ──────────────────────────────────────────────────────────────────────────────
+let token = localStorage.getItem('dvd_token') || '';
+let currentUser = localStorage.getItem('dvd_user') || '';
+let currentView = 'feed';
+let feedOffset = 0;
+let loadingFeed = false;
+let currentProfileUser = '';
+let notifInterval = null;
+
+// WebRTC state
+let rtcPeers = {};          // username → RTCPeerConnection
+let localStream = null;
+let roomSocket = null;
+let currentRoomKey = '';
+let micEnabled = true;
+let camEnabled = true;
+
+const ICE_SERVERS = [
+  { urls: 'stun:stun.l.google.com:19302' },
+  { urls: 'stun:stun1.l.google.com:19302' },
+];
+
+// ──────────────────────────────────────────────────────────────────────────────
+// API HELPERS
+// ──────────────────────────────────────────────────────────────────────────────
+async function api(method, path, body) {
+  const opts = {
+    method,
+    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }
+  };
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch('/api/social' + path, opts);
+  if (r.status === 401) { window.location.href = '/'; return null; }
+  return r.ok ? r.json() : null;
+}
+
+async function apiForm(path, formData) {
+  const r = await fetch('/api/social' + path, {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + token },
+    body: formData,
+  });
+  return r.ok ? r.json() : null;
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// TOAST
+// ──────────────────────────────────────────────────────────────────────────────
+function toast(msg, type='info') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),300); }, 3000);
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// VIEWS
+// ──────────────────────────────────────────────────────────────────────────────
+function setView(view, param='') {
+  currentView = view;
+  feedOffset = 0;
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.toggle('active', n.dataset.view === view);
+  });
+  const title = { feed:'Para ti', explore:'Explorar', rooms:'En directo', notifications:'Notificaciones', profile:'Perfil' };
+  document.getElementById('feedTitle').textContent = title[view] || view;
+  const fc = document.getElementById('feedContent');
+  fc.innerHTML = '<div class="loading"><div class="spinner"></div><br>Cargando...</div>';
+
+  if (view === 'feed')          loadFeed();
+  else if (view === 'explore')  loadExplore();
+  else if (view === 'rooms')    loadRoomsView();
+  else if (view === 'notifications') loadNotifications();
+  else if (view === 'profile')  loadProfileView(param || currentUser);
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// FEED
+// ──────────────────────────────────────────────────────────────────────────────
+async function loadFeed(append=false) {
+  if (loadingFeed) return;
+  loadingFeed = true;
+  const data = await api('GET', `/feed?limit=15&offset=${feedOffset}`);
+  loadingFeed = false;
+  if (!data) return;
+  const fc = document.getElementById('feedContent');
+  if (!append) fc.innerHTML = '';
+
+  // Composer
+  if (!append) {
+    fc.innerHTML = buildComposer() + '<div id="postsList"></div>';
+  }
+
+  const list = document.getElementById('postsList');
+  if (!list) return;
+  if (data.posts.length === 0 && !append) {
+    list.innerHTML = `<div class="empty"><div class="icon">📭</div>No hay posts aún. ¡Sé el primero!</div>`;
+    return;
+  }
+  data.posts.forEach(p => {
+    const div = document.createElement('div');
+    div.innerHTML = buildPost(p);
+    list.appendChild(div);
+  });
+  if (data.posts.length === 15) {
+    const more = document.createElement('div');
+    more.style = 'text-align:center;padding:16px';
+    more.innerHTML = `<button class="btn btn-ghost" onclick="feedOffset+=${data.posts.length};loadFeed(true)">Cargar más</button>`;
+    list.appendChild(more);
+  }
+  feedOffset += data.posts.length;
+}
+
+function buildComposer() {
+  return `
+  <div class="composer">
+    <div class="composer-row">
+      <div class="avatar-sm">${currentUser[0]?.toUpperCase()||'?'}</div>
+      <div class="composer-box">
+        <textarea id="postInput" placeholder="¿Qué está pasando?" rows="3"></textarea>
+        <div class="composer-actions">
+          <label class="icon-btn" title="Foto/vídeo">📎
+            <input type="file" style="display:none" accept="image/*,video/*,audio/*" onchange="uploadPostMedia(this)">
+          </label>
+          <div style="flex:1;font-size:13px;color:var(--text2)" id="mediaPreviewLabel"></div>
+          <label style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:4px;cursor:pointer">
+            <input type="checkbox" id="postPublic" checked> Público
+          </label>
+          <button class="btn btn-gold btn-sm" onclick="submitPost()">Publicar</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildPost(p) {
+  const time = new Date(p.created_at+'Z').toLocaleString('es', {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  const media = p.media_url ? buildMedia(p) : '';
+  const likeClass = p.i_liked ? 'liked' : '';
+  return `
+  <div class="post-card" id="post-${p.id}">
+    <div class="post-header">
+      <div class="avatar-sm" onclick="openProfile('${p.author}')" style="cursor:pointer">${p.author[0]?.toUpperCase()}</div>
+      <div>
+        <div class="post-author" onclick="openProfile('${p.author}')">${p.author}</div>
+        <div class="post-time">${time} ${p.is_public?'':'🔒'}</div>
+      </div>
+      ${p.author===currentUser?`<button class="icon-btn" style="margin-left:auto" onclick="deletePost(${p.id})">🗑️</button>`:''}
+    </div>
+    <div class="post-content">${escHtml(p.content)}</div>
+    ${media}
+    <div class="post-actions">
+      <button class="post-action-btn ${likeClass}" id="like-${p.id}" onclick="toggleLike(${p.id})">
+        ❤️ <span id="likeCount-${p.id}">${p.like_count||0}</span>
+      </button>
+      <button class="post-action-btn" onclick="toggleComments(${p.id})">
+        💬 <span id="cmtCount-${p.id}">${p.comment_count||0}</span>
+      </button>
+      <div style="position:relative">
+        <button class="post-action-btn" onclick="toggleEmojiPanel(${p.id})">😊 Reaccionar</button>
+        <div class="emoji-panel" id="emojiPanel-${p.id}" style="display:none">
+          ${['❤️','👍','😂','😮','😢','🔥','👏','🎉'].map(e=>`<button class="emoji-btn" onclick="reactPost(${p.id},'${e}')">${e}</button>`).join('')}
+        </div>
+      </div>
+      <button class="post-action-btn" onclick="sharePost(${p.id})">🔗</button>
+    </div>
+    <div id="comments-${p.id}" style="display:none"></div>
+  </div>`;
+}
+
+function buildMedia(p) {
+  if (p.media_type === 'image') return `<div class="post-media"><img src="${p.media_url}" loading="lazy" onclick="window.open(this.src)"></div>`;
+  if (p.media_type === 'video') return `<div class="post-media"><video src="${p.media_url}" controls preload="none"></video></div>`;
+  if (p.media_type === 'audio') return `<div class="post-media"><audio src="${p.media_url}" controls></audio></div>`;
+  return '';
+}
+
+async function submitPost() {
+  const input = document.getElementById('postInput');
+  const content = input.value.trim();
+  if (!content && !window._pendingMediaFile) { toast('Escribe algo', 'error'); return; }
+  const isPublic = document.getElementById('postPublic').checked;
+
+  if (window._pendingMediaFile) {
+    const fd = new FormData();
+    fd.append('file', window._pendingMediaFile);
+    fd.append('content', content);
+    fd.append('is_public', isPublic);
+    const res = await apiForm('/posts/media', fd);
+    if (res) { toast('Post publicado ✓', 'success'); window._pendingMediaFile = null; document.getElementById('mediaPreviewLabel').textContent = ''; }
+  } else {
+    const res = await api('POST', '/posts', { content, is_public: isPublic });
+    if (res) toast('Post publicado ✓', 'success');
+  }
+  input.value = '';
+  feedOffset = 0;
+  setTimeout(() => loadFeed(), 300);
+}
+
+function uploadPostMedia(input) {
+  const file = input.files[0];
+  if (!file) return;
+  window._pendingMediaFile = file;
+  document.getElementById('mediaPreviewLabel').textContent = `📎 ${file.name}`;
+}
+
+async function toggleLike(postId) {
+  const res = await api('POST', `/posts/${postId}/like`);
+  if (!res) return;
+  const btn = document.getElementById(`like-${postId}`);
+  const count = document.getElementById(`likeCount-${postId}`);
+  if (res.liked) btn.classList.add('liked'); else btn.classList.remove('liked');
+  count.textContent = res.count;
+}
+
+function toggleEmojiPanel(postId) {
+  const p = document.getElementById(`emojiPanel-${postId}`);
+  document.querySelectorAll('.emoji-panel').forEach(e => { if (e !== p) e.style.display = 'none'; });
+  p.style.display = p.style.display === 'none' ? 'flex' : 'none';
+}
+
+async function reactPost(postId, emoji) {
+  await api('POST', `/posts/${postId}/react?emoji=${encodeURIComponent(emoji)}`);
+  document.getElementById(`emojiPanel-${postId}`).style.display = 'none';
+  toast(emoji, 'info');
+}
+
+async function toggleComments(postId) {
+  const div = document.getElementById(`comments-${postId}`);
+  if (div.style.display === 'none') {
+    div.style.display = 'block';
+    if (!div.dataset.loaded) {
+      div.dataset.loaded = '1';
+      const data = await api('GET', `/posts/${postId}/comments`);
+      div.innerHTML = buildCommentsSection(postId, data?.comments || []);
+    }
+  } else {
+    div.style.display = 'none';
+  }
+}
+
+function buildCommentsSection(postId, comments) {
+  const list = comments.map(c => `
+    <div class="comment-item">
+      <div class="avatar-sm" style="width:32px;height:32px;font-size:14px">${c.author[0].toUpperCase()}</div>
+      <div class="comment-body">
+        <div class="comment-author">${c.author}</div>
+        <div class="comment-text">${escHtml(c.content)}</div>
+      </div>
+    </div>`).join('');
+  return `
+    <div class="comments-section">
+      ${list || '<div style="color:var(--text2);font-size:13px;padding:4px 0">Sin comentarios aún</div>'}
+      <div class="comment-input-row">
+        <input id="cmtInput-${postId}" placeholder="Escribe un comentario..." onkeydown="if(event.key==='Enter')submitComment(${postId})">
+        <button class="btn btn-gold btn-sm" onclick="submitComment(${postId})">↵</button>
+      </div>
+    </div>`;
+}
+
+async function submitComment(postId) {
+  const input = document.getElementById(`cmtInput-${postId}`);
+  const content = input.value.trim();
+  if (!content) return;
+  const res = await api('POST', `/posts/${postId}/comments`, { content });
+  if (res) {
+    input.value = '';
+    const section = document.getElementById(`comments-${postId}`);
+    section.dataset.loaded = '';
+    const data = await api('GET', `/posts/${postId}/comments`);
+    section.innerHTML = buildCommentsSection(postId, data?.comments || []);
+    const c = document.getElementById(`cmtCount-${postId}`);
+    if (c) c.textContent = parseInt(c.textContent) + 1;
+  }
+}
+
+async function deletePost(postId) {
+  if (!confirm('¿Borrar este post?')) return;
+  await api('DELETE', `/posts/${postId}`);
+  document.getElementById(`post-${postId}`)?.remove();
+  toast('Post eliminado', 'info');
+}
+
+function sharePost(postId) {
+  const url = `${location.origin}/#post-${postId}`;
+  navigator.clipboard?.writeText(url).then(() => toast('Enlace copiado ✓', 'success'));
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// PERFIL
+// ──────────────────────────────────────────────────────────────────────────────
+async function openProfile(username) {
+  const data = await api('GET', `/profile/${username}`);
+  if (!data) return;
+  const m = document.getElementById('profileModal');
+  document.getElementById('profileModalTitle').textContent = data.display_name || data.username;
+  document.getElementById('profileModalBody').innerHTML = buildProfileModal(data);
+  m.style.display = 'flex';
+}
+
+function buildProfileModal(p) {
+  const followTxt = p.is_following ? 'Siguiendo' : '+ Seguir';
+  const followBtn = p.is_me ? '' : `<button class="btn ${p.is_following?'btn-ghost':'btn-gold'} btn-sm follow-btn" onclick="toggleFollow('${p.username}',this)">${followTxt}</button>`;
+  return `
+    <div class="profile-banner"></div>
+    <div class="profile-info">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:8px">
+        <div class="profile-avatar">${p.avatar_url?`<img src="${p.avatar_url}">`:(p.display_name||p.username)[0].toUpperCase()}</div>
+        ${followBtn}
+      </div>
+      <div style="font-size:18px;font-weight:700">${p.display_name||p.username}</div>
+      <div style="color:var(--text2);font-size:14px">@${p.username}</div>
+      ${p.bio?`<div style="margin-top:8px;font-size:14px;line-height:1.5">${escHtml(p.bio)}</div>`:''}
+      ${p.location?`<div style="color:var(--text2);font-size:13px;margin-top:4px">📍 ${escHtml(p.location)}</div>`:''}
+      ${p.website?`<div style="font-size:13px;margin-top:4px"><a href="${escHtml(p.website)}" target="_blank" style="color:var(--gold)">${escHtml(p.website)}</a></div>`:''}
+      <div class="profile-stats">
+        <div class="profile-stat"><strong>${p.posts_count}</strong><span>Posts</span></div>
+        <div class="profile-stat"><strong>${p.followers}</strong><span>Seguidores</span></div>
+        <div class="profile-stat"><strong>${p.following}</strong><span>Siguiendo</span></div>
+      </div>
+      ${p.is_me ? `<button class="btn btn-ghost btn-sm" onclick="openEditProfile()">✏️ Editar perfil</button>` : ''}
+    </div>`;
+}
+
+async function toggleFollow(username, btn) {
+  const res = await api('POST', `/follow/${username}`);
+  if (!res) return;
+  btn.textContent = res.following ? 'Siguiendo' : '+ Seguir';
+  btn.className = `btn ${res.following?'btn-ghost':'btn-gold'} btn-sm follow-btn`;
+  toast(res.following ? `Sigues a ${username}` : `Dejaste de seguir a ${username}`, 'info');
+}
+
+async function loadProfileView(username) {
+  const [profile, posts] = await Promise.all([
+    api('GET', `/profile/${username}`),
+    api('GET', `/posts/user/${username}?limit=20`),
+  ]);
+  const fc = document.getElementById('feedContent');
+  if (!profile) { fc.innerHTML = '<div class="empty">Usuario no encontrado</div>'; return; }
+  fc.innerHTML = buildProfileModal(profile) + '<div id="postsList"></div>';
+  const list = document.getElementById('postsList');
+  (posts?.posts||[]).forEach(p => {
+    const d = document.createElement('div');
+    d.innerHTML = buildPost(p);
+    list.appendChild(d);
+  });
+  if (!posts?.posts?.length) list.innerHTML += '<div class="empty"><div class="icon">📭</div>Sin posts</div>';
+}
+
+function openEditProfile() {
+  const html = `
+    <div style="padding:20px;display:flex;flex-direction:column;gap:12px">
+      <div><label style="font-size:13px;color:var(--text2)">Nombre</label>
+        <input id="editName" class="search-input" style="margin-top:4px;border-radius:8px" placeholder="Tu nombre"></div>
+      <div><label style="font-size:13px;color:var(--text2)">Bio</label>
+        <textarea id="editBio" style="width:100%;margin-top:4px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:8px;color:var(--text);resize:none;outline:none;font-family:inherit" rows="3" placeholder="Cuéntanos sobre ti"></textarea></div>
+      <div><label style="font-size:13px;color:var(--text2)">Ubicación</label>
+        <input id="editLocation" class="search-input" style="margin-top:4px;border-radius:8px" placeholder="Ciudad, País"></div>
+      <div><label style="font-size:13px;color:var(--text2)">Web</label>
+        <input id="editWebsite" class="search-input" style="margin-top:4px;border-radius:8px" placeholder="https://..."></div>
+      <button class="btn btn-gold" onclick="saveProfile()">Guardar cambios</button>
+    </div>`;
+  document.getElementById('profileModalBody').innerHTML = html;
+}
+
+async function saveProfile() {
+  const body = {
+    display_name: document.getElementById('editName')?.value.trim() || null,
+    bio:          document.getElementById('editBio')?.value.trim() || null,
+    location:     document.getElementById('editLocation')?.value.trim() || null,
+    website:      document.getElementById('editWebsite')?.value.trim() || null,
+  };
+  const res = await api('PUT', '/profile', body);
+  if (res) { toast('Perfil actualizado ✓', 'success'); closeModal('profileModal'); }
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// NOTIFICACIONES
+// ──────────────────────────────────────────────────────────────────────────────
+async function loadNotifications() {
+  const data = await api('GET', '/notifications?limit=40');
+  const fc = document.getElementById('feedContent');
+  if (!data) { fc.innerHTML = '<div class="empty">Error</div>'; return; }
+
+  fc.innerHTML = `
+    <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+      <span style="font-weight:600">${data.unread_count} sin leer</span>
+      <button class="btn btn-ghost btn-sm" onclick="markAllRead()">Marcar todo leído</button>
+    </div>
+    <div id="notifList"></div>`;
+
+  const list = document.getElementById('notifList');
+  if (!data.notifications.length) {
+    list.innerHTML = '<div class="empty"><div class="icon">🔔</div>Sin notificaciones</div>';
+    return;
+  }
+  data.notifications.forEach(n => {
+    const d = document.createElement('div');
+    d.className = `notif-item ${n.read ? '' : 'unread'}`;
+    d.style = 'padding:12px 20px;border-bottom:1px solid var(--border)';
+    const icons = { like:'❤️', comment:'💬', follow:'👥', mention:'@', live:'🎥' };
+    d.innerHTML = `<span style="margin-right:6px">${icons[n.type]||'🔔'}</span><span class="notif-from">${n.from_user}</span> ${escHtml(n.message)}<div style="font-size:12px;color:var(--text2);margin-top:3px">${new Date(n.created_at+'Z').toLocaleString()}</div>`;
+    list.appendChild(d);
+  });
+  updateNotifBadge(0);
+}
+
+async function markAllRead() {
+  await api('POST', '/notifications/read');
+  updateNotifBadge(0);
+  loadNotifications();
+}
+
+function updateNotifBadge(count) {
+  const b = document.getElementById('notifBadge');
+  if (count > 0) { b.style.display = ''; b.textContent = count; } else { b.style.display = 'none'; }
+}
+
+async function pollNotifications() {
+  const data = await api('GET', '/notifications?unread=true&limit=1');
+  if (data) updateNotifBadge(data.unread_count);
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// EXPLORAR
+// ──────────────────────────────────────────────────────────────────────────────
+async function loadExplore() {
+  const data = await api('GET', '/feed?limit=30&offset=0');
+  const fc = document.getElementById('feedContent');
+  fc.innerHTML = '<div class="search-bar"><input class="search-input" placeholder="🔍 Buscar..." id="exploreSearch" oninput="debounceSearch(this.value)"></div><div id="postsList"></div>';
+  const list = document.getElementById('postsList');
+  (data?.posts || []).forEach(p => {
+    const d = document.createElement('div'); d.innerHTML = buildPost(p); list.appendChild(d);
+  });
+}
+
+let searchTimeout;
+function debounceSearch(q) {
+  clearTimeout(searchTimeout);
+  if (!q.trim()) { document.getElementById('searchResults') && (document.getElementById('searchResults').innerHTML = ''); return; }
+  searchTimeout = setTimeout(() => doSearch(q), 400);
+}
+
+async function doSearch(q) {
+  const data = await api('GET', `/search?q=${encodeURIComponent(q)}`);
+  if (!data) return;
+  const res = document.getElementById('searchResults');
+  if (!res) return;
+  let html = '';
+  data.users?.forEach(u => {
+    html += `<div class="user-chip" onclick="openProfile('${u.username}')">
+      <div class="avatar-sm" style="width:32px;height:32px;font-size:14px">${u.username[0].toUpperCase()}</div>
+      <div><div class="chip-name">${u.display_name||u.username}</div><div class="chip-sub">@${u.username}</div></div>
+    </div>`;
+  });
+  res.innerHTML = html || '<div style="font-size:13px;color:var(--text2)">Sin resultados</div>';
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// SALAS EN DIRECTO
+// ──────────────────────────────────────────────────────────────────────────────
+async function loadRooms() {
+  const data = await api('GET', '/rooms');
+  const list = document.getElementById('liveRoomsList');
+  if (!list) return;
+  if (!data?.rooms?.length) { list.innerHTML = '<div style="color:var(--text2);font-size:13px">Sin streams activos</div>'; return; }
+  list.innerHTML = data.rooms.map(r => `
+    <div class="room-card">
+      <div class="room-title"><span class="live-dot"></span>${escHtml(r.title)}</div>
+      <div class="room-meta">@${r.host} · ${r.viewers} viewers</div>
+      <button class="btn btn-ghost btn-sm" style="margin-top:6px" onclick="joinRoom('${r.room_key}')">Unirse</button>
+    </div>`).join('');
+}
+
+async function loadRoomsView() {
+  const data = await api('GET', '/rooms');
+  const fc = document.getElementById('feedContent');
+  const rooms = data?.rooms || [];
+  fc.innerHTML = `
+    <div style="padding:20px;text-align:center">
+      <button class="btn btn-gold" onclick="openCreateRoom()">🎥 Iniciar mi stream</button>
+    </div>
+    <div style="padding:0 20px">
+      ${rooms.length ? rooms.map(r=>`
+        <div class="widget" style="margin-bottom:12px">
+          <div style="font-weight:700;font-size:16px;margin-bottom:4px"><span class="live-dot"></span>${escHtml(r.title)}</div>
+          <div style="color:var(--text2);font-size:13px">@${r.host} · ${r.viewers} personas · iniciado ${new Date(r.started_at+'Z').toLocaleTimeString()}</div>
+          <button class="btn btn-gold btn-sm" style="margin-top:8px" onclick="joinRoom('${r.room_key}')">Unirse al stream</button>
+        </div>`).join('') : '<div class="empty"><div class="icon">📡</div>No hay streams activos</div>'}
+    </div>`;
+}
+
+function openCreateRoom() {
+  const title = prompt('Título de tu stream:', `Stream de ${currentUser}`);
+  if (!title) return;
+  const key = Math.random().toString(36).slice(2,14);
+  startRoom(key, title);
+}
+
+async function joinRoom(roomKey) {
+  const info = await api('GET', `/rooms/${roomKey}`);
+  startRoom(roomKey, info?.title || 'Stream');
+}
+
+async function startRoom(roomKey, title) {
+  currentRoomKey = roomKey;
+  document.getElementById('roomTitle').textContent = title;
+  document.getElementById('roomOverlay').style.display = 'flex';
+  document.getElementById('videoGrid').innerHTML = '';
+  rtcPeers = {};
+
+  // Obtener media local
+  try {
+    localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    addVideoTile('local', localStream, currentUser + ' (tú)');
+  } catch (e) {
+    try {
+      localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      toast('Sin cámara — solo audio', 'info');
+    } catch {
+      localStream = new MediaStream();
+      toast('Sin acceso a micrófono ni cámara', 'error');
+    }
+  }
+
+  // Conectar WebSocket de señalización
+  const wsProto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  roomSocket = new WebSocket(`${wsProto}//${location.host}/ws/social/room/${roomKey}?token=${token}`);
+
+  roomSocket.onopen = () => {
+    toast('Conectado a la sala ✓', 'success');
+  };
+
+  roomSocket.onmessage = async (evt) => {
+    const msg = JSON.parse(evt.data);
+    await handleRoomMessage(msg);
+  };
+
+  roomSocket.onclose = () => { toast('Desconectado de la sala', 'info'); };
+  roomSocket.onerror = () => { toast('Error de conexión WebRTC', 'error'); };
+}
+
+async function handleRoomMessage(msg) {
+  switch(msg.type) {
+    case 'room-state':
+      document.getElementById('roomCount').textContent = `${msg.peers.length} personas`;
+      break;
+
+    case 'peer-joined':
+      document.getElementById('roomCount').textContent = `${msg.peers.length} personas`;
+      addRoomChat('Sistema', `${msg.username} se unió`);
+      break;
+
+    case 'peer-left':
+      document.getElementById('roomCount').textContent = `${msg.peers.length} personas`;
+      removeVideoTile(msg.username);
+      if (rtcPeers[msg.username]) { rtcPeers[msg.username].close(); delete rtcPeers[msg.username]; }
+      addRoomChat('Sistema', `${msg.username} salió`);
+      break;
+
+    case 'please-offer': {
+      // Se nos pide que enviemos offer al nuevo peer
+      const pc = createPeerConnection(msg.to);
+      localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      sendSignal({ type:'offer', to:msg.to, sdp: pc.localDescription });
+      break;
+    }
+
+    case 'offer': {
+      const pc = createPeerConnection(msg.from);
+      await pc.setRemoteDescription(new RTCSessionDescription({ type:'offer', sdp:msg.sdp }));
+      localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+      const answer = await pc.createAnswer();
+      await pc.setLocalDescription(answer);
+      sendSignal({ type:'answer', to:msg.from, sdp: pc.localDescription });
+      break;
+    }
+
+    case 'answer': {
+      const pc = rtcPeers[msg.from];
+      if (pc) await pc.setRemoteDescription(new RTCSessionDescription({ type:'answer', sdp:msg.sdp }));
+      break;
+    }
+
+    case 'ice-candidate': {
+      const pc = rtcPeers[msg.from];
+      if (pc && msg.candidate) {
+        try { await pc.addIceCandidate(new RTCIceCandidate(msg.candidate)); } catch {}
+      }
+      break;
+    }
+
+    case 'chat':
+      addRoomChat(msg.from, msg.text);
+      break;
+
+    case 'title-changed':
+      document.getElementById('roomTitle').textContent = msg.title;
+      break;
+
+    case 'kicked':
+      toast('Has sido expulsado de la sala', 'error');
+      leaveRoom();
+      break;
+  }
+}
+
+function createPeerConnection(remoteUser) {
+  const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+  rtcPeers[remoteUser] = pc;
+
+  pc.onicecandidate = (e) => {
+    if (e.candidate) sendSignal({ type:'ice-candidate', to:remoteUser, candidate: e.candidate.toJSON() });
+  };
+
+  pc.ontrack = (e) => {
+    let stream = e.streams[0];
+    addVideoTile(remoteUser, stream, remoteUser);
+  };
+
+  pc.onconnectionstatechange = () => {
+    if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') {
+      removeVideoTile(remoteUser);
+    }
+  };
+
+  return pc;
+}
+
+function addVideoTile(id, stream, label) {
+  const grid = document.getElementById('videoGrid');
+  const existing = document.getElementById(`tile-${id}`);
+  if (existing) { existing.querySelector('video').srcObject = stream; return; }
+
+  const tile = document.createElement('div');
+  tile.className = 'video-tile';
+  tile.id = `tile-${id}`;
+  const video = document.createElement('video');
+  video.autoplay = true;
+  video.playsInline = true;
+  if (id === 'local') video.muted = true;
+  video.srcObject = stream;
+  tile.appendChild(video);
+  const lbl = document.createElement('div');
+  lbl.className = 'video-tile-label';
+  lbl.textContent = label;
+  tile.appendChild(lbl);
+  grid.appendChild(tile);
+  updateGridLayout();
+}
+
+function removeVideoTile(id) {
+  document.getElementById(`tile-${id}`)?.remove();
+  updateGridLayout();
+}
+
+function updateGridLayout() {
+  const grid = document.getElementById('videoGrid');
+  const n = grid.children.length;
+  grid.className = `video-grid count-${Math.min(n, 4)}`;
+}
+
+function sendSignal(msg) {
+  if (roomSocket?.readyState === WebSocket.OPEN) {
+    roomSocket.send(JSON.stringify(msg));
+  }
+}
+
+function sendRoomChat() {
+  const input = document.getElementById('roomChatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  sendSignal({ type:'chat', text });
+  input.value = '';
+}
+
+function addRoomChat(from, text) {
+  const c = document.getElementById('roomChatMessages');
+  const m = document.createElement('div');
+  m.className = 'room-chat-msg';
+  m.innerHTML = `<span class="from">${escHtml(from)}</span>${escHtml(text)}`;
+  c.appendChild(m);
+  c.scrollTop = c.scrollHeight;
+}
+
+function toggleMic() {
+  micEnabled = !micEnabled;
+  localStream?.getAudioTracks().forEach(t => t.enabled = micEnabled);
+  const btn = document.getElementById('btnMic');
+  btn.className = `ctrl-btn ${micEnabled ? 'active' : 'inactive'}`;
+  btn.textContent = micEnabled ? '🎤' : '🔇';
+}
+
+function toggleCam() {
+  camEnabled = !camEnabled;
+  localStream?.getVideoTracks().forEach(t => t.enabled = camEnabled);
+  const btn = document.getElementById('btnCam');
+  btn.className = `ctrl-btn ${camEnabled ? 'active' : 'inactive'}`;
+  btn.textContent = camEnabled ? '📷' : '🚫';
+}
+
+async function toggleScreen() {
+  try {
+    const screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+    const screenTrack = screenStream.getVideoTracks()[0];
+    Object.values(rtcPeers).forEach(pc => {
+      const sender = pc.getSenders().find(s => s.track?.kind === 'video');
+      if (sender) sender.replaceTrack(screenTrack);
+    });
+    screenTrack.onended = () => {
+      localStream?.getVideoTracks().forEach(t => {
+        Object.values(rtcPeers).forEach(pc => {
+          const sender = pc.getSenders().find(s => s.track?.kind === 'video');
+          if (sender) sender.replaceTrack(t);
+        });
+      });
+    };
+    toast('Compartiendo pantalla', 'info');
+  } catch { toast('No se pudo compartir pantalla', 'error'); }
+}
+
+function leaveRoom() {
+  sendSignal({ type:'leave' });
+  roomSocket?.close();
+  roomSocket = null;
+  localStream?.getTracks().forEach(t => t.stop());
+  localStream = null;
+  Object.values(rtcPeers).forEach(pc => pc.close());
+  rtcPeers = {};
+  document.getElementById('roomOverlay').style.display = 'none';
+  document.getElementById('videoGrid').innerHTML = '';
+  document.getElementById('roomChatMessages').innerHTML = '';
+  loadRooms();
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// UTILS
+// ──────────────────────────────────────────────────────────────────────────────
+function escHtml(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// INIT
+// ──────────────────────────────────────────────────────────────────────────────
+async function init() {
+  if (!token || !currentUser) {
+    document.getElementById('feedContent').innerHTML = `
+      <div class="empty" style="padding:80px 20px">
+        <div class="icon">🪙</div>
+        <div style="font-size:20px;font-weight:700;margin-bottom:8px">DVDcoin Social</div>
+        <div style="color:var(--text2);margin-bottom:20px">Inicia sesión para ver tu feed</div>
+        <a href="/" class="btn btn-gold">Ir al login</a>
+      </div>`;
+    return;
+  }
+  loadFeed();
+  loadRooms();
+  pollNotifications();
+  notifInterval = setInterval(pollNotifications, 30000);
+  setInterval(loadRooms, 15000);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

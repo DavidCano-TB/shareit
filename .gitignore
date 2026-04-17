@@ -1,0 +1,72 @@
+# DVDcoin Bank — .gitignore
+
+# ── Configuración sensible (NUNCA subir a Git) ─────────────────────────────────
+conf/deploy.env
+conf/jwt_secret.txt
+conf/master.txt
+conf/.jwt_secret
+conf/.ngrok_token
+.env.local
+.env
+
+# ── Bases de datos ─────────────────────────────────────────────────────────────
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/data/
+data/backups/
+data/dvdcoin_*.db
+
+# ── Python ─────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+pip-wheel-metadata/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# ── VS Code (guardamos los de config del proyecto, no los personales) ──────────
+.vscode/settings.json.user
+*.code-workspace
+
+# ── Sistema operativo ──────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ── Logs ───────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Archivos temporales ────────────────────────────────────────────────────────
+*.tmp
+*.bak
+*.swp
+*~
+/tmp/
+
+# ── Windows (app original) ─────────────────────────────────────────────────────
+dvdcoin_bank_windows/
+
+# ── Uploads/gallery (no versionar contenido de usuarios) ──────────────────────
+static/gallery/*.jpg
+static/gallery/*.jpeg
+static/gallery/*.png
+static/gallery/*.gif
+static/gallery/*.webp
+static/gallery/*.avif
+# Excepción: mantener el .gitkeep
+!static/gallery/.gitkeep
